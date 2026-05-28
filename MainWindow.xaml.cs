@@ -396,7 +396,7 @@ namespace LetterGenerator
 
             placeholderParagraph.Remove();
         }
-
+        
         private Paragraph CreateParagraph(
             string text,
             JustificationValues justification,

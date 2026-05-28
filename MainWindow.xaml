@@ -5,287 +5,486 @@
         Height="820"
         Width="1180"
         WindowStartupLocation="CenterScreen"
-        Background="#F2F4F8">
+        Background="#EAF5EE">
 
     <Window.Resources>
-        <Style TargetType="TextBlock" x:Key="LabelStyle">
+
+        <LinearGradientBrush x:Key="WindowBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#EFFAF2" Offset="0"/>
+            <GradientStop Color="#E4F3EA" Offset="0.45"/>
+            <GradientStop Color="#EDE8F8" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="HeaderBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#89C7A5" Offset="0"/>
+            <GradientStop Color="#6FB38E" Offset="0.45"/>
+            <GradientStop Color="#A89AD8" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="CardBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFFFFF" Offset="0"/>
+            <GradientStop Color="#F8FFFB" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ButtonBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#7AB78A" Offset="0"/>
+            <GradientStop Color="#9C8ED6" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Margin" Value="0 0 0 4"/>
-            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Foreground" Value="#4B6155"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
 
         <Style TargetType="TextBox">
-            <Setter Property="Height" Value="34"/>
+            <Setter Property="Height" Value="36"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Padding" Value="8 4"/>
+            <Setter Property="Padding" Value="10 6"/>
             <Setter Property="Margin" Value="0 0 0 12"/>
-            <Setter Property="BorderBrush" Value="#C8CDD6"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#36463E"/>
+            <Setter Property="Background" Value="#FCFFFD"/>
+            <Setter Property="BorderBrush" Value="#B7D5C0"/>
+            <Setter Property="BorderThickness" Value="1.2"/>
+            <Setter Property="CaretBrush" Value="#6C8E77"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#8D9FE0"/>
+                                <Setter TargetName="Border" Property="BorderThickness" Value="1.8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Border" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style TargetType="Button">
-            <Setter Property="Height" Value="40"/>
+            <Setter Property="Height" Value="42"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="#3F6FD9"/>
+            <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
+            <Setter Property="BorderBrush" Value="#FFFFFF"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Margin" Value="0 0 8 0"/>
+            <Setter Property="Padding" Value="16 0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="12"
+                                                  ShadowDepth="2"
+                                                  Opacity="0.18"
+                                                  Color="#7A8F7F"/>
+                            </Border.Effect>
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.92"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.78"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="Foreground" Value="#4D6558"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0 0 0 16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0"
+                                    Background="#E6F5EA"
+                                    BorderBrush="#C8E2D0"
+                                    BorderThickness="1"
+                                    CornerRadius="12 12 0 0"
+                                    Padding="14 8">
+                                <ContentPresenter ContentSource="Header"
+                                                  TextElement.Foreground="#51685B"
+                                                  TextElement.FontWeight="Bold"/>
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    Background="#FCFFFD"
+                                    BorderBrush="#C8E2D0"
+                                    BorderThickness="1 0 1 1"
+                                    CornerRadius="0 0 12 12"
+                                    Padding="14">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="10"
+                                                      ShadowDepth="1"
+                                                      Opacity="0.08"
+                                                      Color="#7E8F85"/>
+                                </Border.Effect>
+                                <ContentPresenter/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#FCFFFD"/>
+            <Setter Property="Foreground" Value="#405147"/>
+            <Setter Property="BorderBrush" Value="#C8E2D0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#DDEFE3"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#DDEFE3"/>
+            <Setter Property="RowBackground" Value="#FAFFFC"/>
+            <Setter Property="AlternatingRowBackground" Value="#F3FBF6"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#DFF1E5"/>
+            <Setter Property="Foreground" Value="#4C6355"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderBrush" Value="#C8E2D0"/>
+            <Setter Property="BorderThickness" Value="0 0 1 1"/>
+        </Style>
+
     </Window.Resources>
 
-    <Grid Margin="24">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="2*"/>
-            <ColumnDefinition Width="24"/>
-            <ColumnDefinition Width="1.15*"/>
-        </Grid.ColumnDefinitions>
+    <Grid Background="{StaticResource WindowBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="110"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <!-- Левая часть: форма ввода -->
-        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
-            <Border Background="White"
-                    CornerRadius="12"
-                    Padding="28">
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0"
+                Background="{StaticResource HeaderBrush}"
+                CornerRadius="0 0 24 24"
+                Margin="0 0 0 6">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20"
+                                  ShadowDepth="3"
+                                  Opacity="0.16"
+                                  Color="#6E907B"/>
+            </Border.Effect>
 
-                <StackPanel>
-                    <TextBlock Text="Автоматическая генерация письма"
-                               FontSize="24"
+            <Grid Margin="26 18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Width="58" Height="58" Margin="0 0 18 0">
+                    <Ellipse Fill="#F7FFF9"
+                             Stroke="#FFFFFF"
+                             StrokeThickness="2"
+                             Opacity="0.95"/>
+                    <Path Fill="#81B38C"
+                          Stretch="Uniform"
+                          Data="M28,8 C20,12 13,21 13,31 C13,42 20,50 28,50 C36,50 43,42 43,31 C43,21 36,12 28,8 Z"/>
+                    <Ellipse Width="18"
+                             Height="18"
+                             Fill="#D7CFF3"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Opacity="0.95"/>
+                </Grid>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="Генератор писем"
+                               FontSize="28"
                                FontWeight="Bold"
-                               Foreground="#222222"
-                               Margin="0 0 0 6"/>
+                               Foreground="White"/>
 
-                    <TextBlock Text="DOCX-документ с автоматической подстановкой данных и приложениями"
+                    <TextBlock Text="Автоматическое создание DOCX-документов с приложениями и предпросмотром"
                                FontSize="14"
-                               Foreground="#666666"
-                               Margin="0 0 0 24"/>
-
-                    <GroupBox Header="Реквизиты письма и организации"
-                              FontSize="15"
-                              FontWeight="SemiBold"
-                              Padding="14"
-                              Margin="0 0 0 16">
-
-                        <StackPanel>
-                            <TextBlock Text="Полное название организации" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="OrgFullBox"
-                                     Text="Акционерное общество «Пролетарский прогресс»"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Краткое название организации" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="OrgShortBox"
-                                     Text="АО «Пролетарский прогресс»"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Телефон" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="PhoneBox"
-                                     Text="(495) 123-44-55"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Факс" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="FaxBox"
-                                     Text="(495) 123-44-44"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="E-mail" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="EmailBox"
-                                     Text="info@svoydom.ru"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="ОКПО" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="OkpoBox"
-                                     Text="64609789"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="ОГРН" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="OgrnBox"
-                                     Text="1097654389076"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="ИНН" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="InnBox"
-                                     Text="7701234567"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="КПП" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="KppBox"
-                                     Text="770605405"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Дата письма" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="LetterDateBox"
-                                     Text="04.04.2025"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Исходящий номер" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="OutNumberBox"
-                                     Text="15/04"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Входящий номер" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="InNumberBox"
-                                     Text="12"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Дата входящего письма" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="InDateBox"
-                                     Text="04.04.2025"
-                                     TextChanged="Input_TextChanged"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Данные адресата"
-                              FontSize="15"
-                              FontWeight="SemiBold"
-                              Padding="14"
-                              Margin="0 0 0 16">
-
-                        <StackPanel>
-                            <TextBlock Text="Должность адресата" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="RecipientPostBox"
-                                     Text="Старосте"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Организация адресата" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="RecipientOrgBox"
-                                     Text="ООО &quot;Станкин&quot;"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="ФИО адресата" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="RecipientNameBox"
-                                     Text="Петрову Петру Викторовичу"
-                                     TextChanged="Input_TextChanged"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Основное письмо"
-                              FontSize="15"
-                              FontWeight="SemiBold"
-                              Padding="14"
-                              Margin="0 0 0 16">
-
-                        <StackPanel>
-                            <TextBlock Text="Тема письма" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="ThemeBox"
-                                     Text="О лабораторной работе"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Обращение" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="GreetingBox"
-                                     Text="Уважаемый Пётр Викторович!"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="Текст письма" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="BodyBox"
-                                     Height="100"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     VerticalScrollBarVisibility="Auto"
-                                     Text="Прошу принять лабораторную работу на проверку."
-                                     TextChanged="Input_TextChanged"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Приложения к письму"
-                              FontSize="15"
-                              FontWeight="SemiBold"
-                              Padding="14"
-                              Margin="0 0 0 16">
-
-                        <StackPanel>
-                            <TextBlock Text="Можно добавить одно или несколько приложений. Для каждого указывается заголовок, количество листов и текст."
-                                       FontSize="13"
-                                       Foreground="#666666"
-                                       Margin="0 0 0 10"/>
-
-                            <DataGrid x:Name="AttachmentsGrid"
-                                      AutoGenerateColumns="False"
-                                      Height="210"
-                                      CanUserAddRows="False"
-                                      Margin="0 0 0 12">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Заголовок"
-                                                        Binding="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                        Width="2*"/>
-
-                                    <DataGridTextColumn Header="Листов"
-                                                        Binding="{Binding Pages, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                        Width="80"/>
-
-                                    <DataGridTextColumn Header="Текст приложения"
-                                                        Binding="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                        Width="3*"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
-
-                            <StackPanel Orientation="Horizontal">
-                                <Button Content="Добавить приложение"
-                                        Width="180"
-                                        Click="AddAttachmentButton_Click"/>
-
-                                <Button Content="Удалить выбранное"
-                                        Width="160"
-                                        Background="#D9534F"
-                                        Click="RemoveAttachmentButton_Click"/>
-                            </StackPanel>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <GroupBox Header="Данные отправителя"
-                              FontSize="15"
-                              FontWeight="SemiBold"
-                              Padding="14"
-                              Margin="0 0 0 20">
-
-                        <StackPanel>
-                            <TextBlock Text="Должность отправителя" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="SenderPostBox"
-                                     Text="Студент"
-                                     TextChanged="Input_TextChanged"/>
-
-                            <TextBlock Text="ФИО отправителя" Style="{StaticResource LabelStyle}"/>
-                            <TextBox x:Name="SenderNameBox"
-                                     Text="Иванов Роман Валерьевич"
-                                     TextChanged="Input_TextChanged"/>
-                        </StackPanel>
-                    </GroupBox>
-
-                    <Button Content="Сформировать DOCX"
-                            Height="44"
-                            Margin="0"
-                            Click="GenerateButton_Click"/>
-                </StackPanel>
-            </Border>
-        </ScrollViewer>
-
-        <!-- Правая часть: предпросмотр -->
-        <Border Grid.Column="2"
-                Background="White"
-                CornerRadius="12"
-                Padding="22">
-
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Margin="0 0 0 16">
-                    <TextBlock Text="Предпросмотр"
-                               FontSize="22"
-                               FontWeight="Bold"
-                               Foreground="#222222"/>
-
-                    <TextBlock Text="Результат обновляется при вводе данных"
-                               FontSize="13"
-                               Foreground="#666666"
+                               Foreground="#F7FFF9"
                                Margin="0 4 0 0"/>
                 </StackPanel>
-
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <TextBlock x:Name="PreviewTextBlock"
-                               FontSize="14"
-                               Foreground="#222222"
-                               TextWrapping="Wrap"
-                               LineHeight="22"/>
-                </ScrollViewer>
-            </DockPanel>
+            </Grid>
         </Border>
+
+        <Grid Grid.Row="1" Margin="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="24"/>
+                <ColumnDefinition Width="1.15*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая часть -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <Border Background="{StaticResource CardBrush}"
+                        BorderBrush="#DCEFE3"
+                        BorderThickness="1"
+                        CornerRadius="18"
+                        Padding="24">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="18"
+                                          ShadowDepth="2"
+                                          Opacity="0.10"
+                                          Color="#7A8E80"/>
+                    </Border.Effect>
+
+                    <StackPanel>
+                        <TextBlock Text="Данные письма"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="#4B6155"
+                                   Margin="0 0 0 6"/>
+
+                        <TextBlock Text="Заполните поля, добавьте приложения и сформируйте итоговый документ"
+                                   FontSize="14"
+                                   Foreground="#75877B"
+                                   Margin="0 0 0 24"/>
+
+                        <GroupBox Header="Реквизиты письма и организации">
+                            <StackPanel>
+                                <TextBlock Text="Полное название организации" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="OrgFullBox"
+                                         Text="Акционерное общество «Пролетарский прогресс»"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Краткое название организации" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="OrgShortBox"
+                                         Text="АО «Пролетарский прогресс»"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Телефон" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="PhoneBox"
+                                         Text="(495) 123-44-55"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Факс" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="FaxBox"
+                                         Text="(495) 123-44-44"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="E-mail" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="EmailBox"
+                                         Text="info@svoydom.ru"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="ОКПО" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="OkpoBox"
+                                         Text="64609789"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="ОГРН" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="OgrnBox"
+                                         Text="1097654389076"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="ИНН" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="InnBox"
+                                         Text="7701234567"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="КПП" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="KppBox"
+                                         Text="770605405"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Дата письма" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="LetterDateBox"
+                                         Text="04.04.2025"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Исходящий номер" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="OutNumberBox"
+                                         Text="15/04"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Входящий номер" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="InNumberBox"
+                                         Text="12"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Дата входящего письма" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="InDateBox"
+                                         Text="04.04.2025"
+                                         TextChanged="Input_TextChanged"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Данные адресата">
+                            <StackPanel>
+                                <TextBlock Text="Должность адресата" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="RecipientPostBox"
+                                         Text="Старосте"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Организация адресата" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="RecipientOrgBox"
+                                         Text="ООО &quot;Станкин&quot;"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="ФИО адресата" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="RecipientNameBox"
+                                         Text="Петрову Петру Викторовичу"
+                                         TextChanged="Input_TextChanged"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Основное письмо">
+                            <StackPanel>
+                                <TextBlock Text="Тема письма" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="ThemeBox"
+                                         Text="О лабораторной работе"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Обращение" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="GreetingBox"
+                                         Text="Уважаемый Пётр Викторович!"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="Текст письма" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="BodyBox"
+                                         Height="100"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Text="Прошу принять лабораторную работу на проверку."
+                                         TextChanged="Input_TextChanged"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Приложения к письму">
+                            <StackPanel>
+                                <TextBlock Text="Можно добавить одно или несколько приложений. Для каждого указывается заголовок, количество листов и текст."
+                                           FontSize="13"
+                                           Foreground="#75877B"
+                                           Margin="0 0 0 10"/>
+
+                                <DataGrid x:Name="AttachmentsGrid"
+                                          AutoGenerateColumns="False"
+                                          Height="210"
+                                          CanUserAddRows="False"
+                                          Margin="0 0 0 12">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Заголовок"
+                                                            Binding="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                            Width="2*"/>
+
+                                        <DataGridTextColumn Header="Листов"
+                                                            Binding="{Binding Pages, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                            Width="80"/>
+
+                                        <DataGridTextColumn Header="Текст приложения"
+                                                            Binding="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                            Width="3*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Добавить приложение"
+                                            Width="180"
+                                            Click="AddAttachmentButton_Click"/>
+
+                                    <Button Content="Удалить выбранное"
+                                            Width="160"
+                                            Background="#C996A8"
+                                            Click="RemoveAttachmentButton_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Данные отправителя">
+                            <StackPanel>
+                                <TextBlock Text="Должность отправителя" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="SenderPostBox"
+                                         Text="Студент"
+                                         TextChanged="Input_TextChanged"/>
+
+                                <TextBlock Text="ФИО отправителя" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="SenderNameBox"
+                                         Text="Иванов Роман Валерьевич"
+                                         TextChanged="Input_TextChanged"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <Button Content="Сформировать DOCX"
+                                Height="46"
+                                Margin="0"
+                                Click="GenerateButton_Click"/>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- Правая часть -->
+            <Border Grid.Column="2"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="#DCEFE3"
+                    BorderThickness="1"
+                    CornerRadius="18"
+                    Padding="22">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="2"
+                                      Opacity="0.10"
+                                      Color="#7A8E80"/>
+                </Border.Effect>
+
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Margin="0 0 0 16">
+                        <TextBlock Text="Предпросмотр"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#4B6155"/>
+
+                        <TextBlock Text="Содержимое письма обновляется при вводе данных"
+                                   FontSize="13"
+                                   Foreground="#75877B"
+                                   Margin="0 4 0 0"/>
+                    </StackPanel>
+
+                    <Border Background="#FBFFFC"
+                            BorderBrush="#D9EBDD"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="14">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock x:Name="PreviewTextBlock"
+                                       FontSize="14"
+                                       Foreground="#405147"
+                                       TextWrapping="Wrap"
+                                       LineHeight="22"/>
+                        </ScrollViewer>
+                    </Border>
+                </DockPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
